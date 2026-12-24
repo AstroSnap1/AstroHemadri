@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vedic Kundli</title>
+<meta name="claude:search" content="A Vedic (Jyotish) birth chart calculator. Enter birth details to see D1, D7 and D9 charts in North Indian style, planet degrees, and Vimshottari dasha and antardasha dates.">
+<style>
+:root{color-scheme:light;--bg:#f3f5fb;--card:#fff;--ink:#1c2150;--mute:#5d6385;--line:#c9cde0;--acc:#b4235a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12152e;--card:#1b1f40;--ink:#eceefa;--mute:#a7acd0;--line:#3b416e;--acc:#ff8fb4}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12152e;--card:#1b1f40;--ink:#eceefa;--mute:#a7acd0;--line:#3b416e;--acc:#ff8fb4}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:16px}
+h1,h2{font-family:Georgia,serif;font-weight:500}
+form,.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label{display:block;color:var(--mute);font-size:13px}
+input,select,button{width:100%;box-sizing:border-box;font:inherit;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+button{background:var(--ink);color:var(--bg);align-self:end;cursor:pointer}
+svg{width:100%;background:var(--card)}svg path{stroke:var(--line);fill:none;stroke-width:1.5}
+text{fill:var(--ink);font-size:11px;text-anchor:middle}text.n{fill:var(--acc);font-size:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:8px;border:1px solid var(--line);background:var(--card)}#rql{max-height:240px;overflow:auto;border:1px solid var(--line);background:var(--card)}#rql label{font-size:15px;color:var(--ink);padding:6px 8px}#rql input{width:auto;margin-right:8px}#an section{background:var(--card);border:1px solid var(--line);padding:0 14px;margin:12px 0}.now{color:var(--acc);font-weight:700}
+#out{width:780px;background:#fff;color:#000;--card:#fff;--ink:#000;--line:#000;--acc:#000;font:13px/1.35 'Times New Roman',serif}#out h2{text-align:center;margin:6px 0;font-size:18px;font-weight:700}#out td,#out th{border:1px solid #000;padding:0 4px}.two,.three{display:grid;gap:12px;align-items:start;grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.box{border:1px solid #000;border-radius:8px;padding:6px 10px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:12px}.box div{display:flex;justify-content:space-between;gap:6px}#out,#out *{-webkit-text-size-adjust:100%;text-size-adjust:100%;box-sizing:border-box}.one{display:grid;grid-template-columns:100%;gap:12px}#out table{width:100%}main{overflow-x:hidden}@media print{form,h1{display:none}:root{--bg:#fff!important;--card:#fff!important;--ink:#000!important;--line:#999!important}main{padding:0;max-width:none}#out{zoom:.9!important;width:100%;break-before:page}#an h3{break-after:avoid}#an p,table,svg{break-inside:avoid}}
+:root:root:root{color-scheme:dark;--bg:#000;--card:#111;--ink:#fff;--mute:#bbb;--line:#444;--acc:#f0c040}
+header{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--acc)}header select{width:auto}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}nav button{background:#111;color:#fff;font-size:11px;padding:10px 2px;align-self:stretch;min-width:0}nav button i{font-style:normal}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:42px}nav button span{display:block;font-size:34px}nav button.on{border-color:var(--acc)}
+#out{background:#000;color:#fff;--ink:#fff;--card:#000;--line:#777;--acc:#f0c040}#out td,#out th{border-color:#777}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{padding:8px 0}.cal .on{background:var(--acc);color:#000}[hidden]{display:none!important}
+#au{margin-top:32px;border-top:1px solid var(--line);text-align:center}#au input,#au button,#au summary{margin-top:8px}#gg{background:#fff;color:#000}
+</style></head><body><main>
+<header><b>ASTRO HEMADRI</b><select id="lg" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></header>
+<section id="au"><h2 id="aus">Login</h2>
+<div id="aout"><button type="button" id="gg"><b style="color:#4285f4">G</b>&nbsp; Login with Google</button>
+<details><summary>Create an account</summary><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password (6+ characters)"><button type="button" id="su">Create account</button><button type="button" id="si">I already have an account: Log in</button><button type="button" id="fp">Forgot password</button></details></div>
+<button type="button" id="so" hidden>Log out</button><p id="msg" role="status"></p><p><small>* Create your account and save your personalized information.</small></p></section>
+<nav id="nav"></nav>
+<form id="f">
+<label>Name<input id="nm" required></label>
+<label>Date of birth<input id="d" type="date" required></label>
+<label>Time of birth (local)<input id="t" type="time" step="1" required></label>
+<label>City<select id="c"></select></label>
+<label>Latitude (north +)<input id="la" type="number" step="any" min="-66" max="66" required></label>
+<label>Longitude (east +)<input id="lo" type="number" step="any" min="-180" max="180" required></label>
+<label>Hours ahead of UTC (India 5.5)<input id="tz" type="number" step="any" value="5.5" required></label>
+<div>Requirement (optional)<details id="rq"><summary id="rqs">Select one or more</summary><div id="rql"></div></details></div>
+<button>Execute</button>
+</form>
+<button type="button" id="pdf" hidden>Download PDF</button>
+<div id="an"></div>
+<div id="out" aria-live="polite"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cities={"Choose or type coordinates":null,"New Delhi":[28.6139,77.209],"Mumbai":[19.076,72.8777],"Kolkata":[22.5726,88.3639],"Chennai":[13.0827,80.2707],"Bengaluru":[12.9716,77.5946],"Hyderabad":[17.385,78.4867],"Ahmedabad":[23.0225,72.5714],"Pune":[18.5204,73.8567],"Jaipur":[26.9124,75.7873],"Lucknow":[26.8467,80.9462],"Patna":[25.5941,85.1376],"Varanasi":[25.3176,82.9739]};
+for(const k in cities)$('c').add(new Option(k));
+$('c').onchange=()=>{const v=cities[$('c').value];if(v){$('la').value=v[0];$('lo').value=v[1];$('tz').value=5.5}};
+const signs="Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces".split(' ');
+const naks="Ashwini,Bharani,Krittika,Rohini,Mrigashira,Ardra,Punarvasu,Pushya,Ashlesha,Magha,Purva Phalguni,Uttara Phalguni,Hasta,Chitra,Swati,Vishakha,Anuradha,Jyeshtha,Mula,Purva Ashadha,Uttara Ashadha,Shravana,Dhanishta,Shatabhisha,Purva Bhadrapada,Uttara Bhadrapada,Revati".split(',');
+const lords="Ketu Venus Sun Moon Mars Rahu Jupiter Saturn Mercury".split(' '),yrs=[7,20,6,10,7,18,16,19,17];
+const norm=x=>(x%360+360)%360,R=Math.PI/180;
+function calc(date,lat,lon){
+ const A=Astronomy,T=(date-Date.UTC(2000,0,1,12))/864e5/36525;
+ const om=125.04452-1934.136261*T+.0020708*T*T;
+ const nut=(-17.2*Math.sin(om*R)-1.32*Math.sin(2*(280.466+36000.77*T)*R))/3600;
+ const ay=23.85306+1.39697*T+.000308*T*T;
+ const at=(b,d)=>A.Ecliptic(A.GeoVector(b,d,true)).elon;
+ const later=new Date(+date+864e5);
+ const p=["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn"].map(n=>({n,l:norm(at(n,date)-ay-nut),r:norm(at(n,later)-at(n,date))>180}));
+ const rahu=norm(om-ay);
+ p.push({n:"Rahu",l:rahu,r:true},{n:"Ketu",l:norm(rahu+180),r:true});
+ const th=(A.SiderealTime(date)*15+lon)*R,e=(23.4392911-.0130042*T)*R;
+ const asc=Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(lat*R)*Math.sin(e)))/R;
+ p.unshift({n:"Ascendant",l:norm(asc-ay-nut)});
+ for(const n of ['Uranus','Neptune','Pluto'])p.push({n,l:norm(at(n,date)-ay-nut),r:norm(at(n,later)-at(n,date))>180});
+ p.forEach(q=>q.l=norm(q.l-32/3600));
+ const mc=norm(Math.atan2(Math.sin(th),Math.cos(th)*Math.cos(e))/R-ay-nut-32/3600);
+ return {p,ay,mc,lst:norm(th/R)/15};
+}
+const D1=l=>Math.floor(l/30);
+const D9=l=>Math.floor(l*9/30)%12;
+const D7=l=>{const s=D1(l);return(s+(s%2?6:0)+Math.floor((l%30)*7/30))%12};
+const pos=[[150,75],[75,32],[34,75],[75,150],[34,225],[75,268],[150,225],[225,268],[266,225],[225,150],[266,75],[225,32]];
+function chart(title,p,fn){
+ const a=fn(p[0].l);
+ let s=`<div><h2>${title}</h2><svg viewBox="0 0 300 300" role="img" aria-label="${title}"><path d="M1 1H299V299H1Z M1 1L299 299 M299 1L1 299 M150 1L299 150L150 299L1 150Z"/>`;
+ pos.forEach(([x,y],h)=>{
+  const sg=(a+h)%12,g=p.filter(q=>fn(q.l)===sg).map(q=>(q.n=="Ascendant"?"As":q.n.slice(0,2))+(q.r&&!/Rahu|Ketu/.test(q.n)?"(R)":""));
+  s+=`<text class="n" x="${x}" y="${y-16}">${sg+1}</text>`;
+  for(let i=0;i<g.length;i+=2)s+=`<text x="${x}" y="${y+i*6}">${g.slice(i,i+2).join(' ')}</text>`;
+ });
+ return s+'</svg></div>';
+}
+const dms=x=>{let s=Math.round(x*3600)%1296000;return `${s/3600|0}°${String(s%3600/60|0).padStart(2,'0')}′${String(s%60).padStart(2,'0')}″`};
+const ser=s=>{const [y,m,d]=s.split('-').map(Number);return y*360+(m-1)*30+Math.min(d,30)-1};
+const fmt=n=>{const m=(n/30|0)%12;let d=n%30+1;if(m==1)d=Math.min(d,28);return `${d} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m]} ${n/360|0}`};
+function dasha(moon,birth){
+ const x=moon/(360/27),n=Math.floor(x),Y=360,now=ser(new Date().toLocaleDateString('en-CA'));
+ let start=birth+Math.round((1-(x-n))*yrs[n%9]*Y)-yrs[n%9]*Y,h='';
+ const sd=v=>`${v%30+1}/${(v/30|0)%12+1}/${String((v/360|0)%100).padStart(2,'0')}`,ab=i=>lords[i].slice(0,3).toUpperCase();
+ for(let i=0;i<9;i++){
+  const m=(n+i)%9,end=start+yrs[m]*Y;
+  let s=start,rows='';
+  for(let j=0;j<9;j++){
+   const k=(m+j)%9,e=s+yrs[m]*yrs[k]/120*Y;
+   rows+=`<tr><td>${ab(k)}</td><td>${e>birth?sd(e):'00/00/00'}</td></tr>`;
+   s=e;
+  }
+  h+=`<table><tr><th colspan="2">${ab(m)} - ${yrs[m]} Years<br>${sd(Math.max(start,birth))} - ${sd(end)}</th></tr>${rows}</table>`;
+  start=end;
+ }
+ return `<div class="three">${h}</div>`;
+}
+const AV={Sun:'1247 89ab|36ab|124789ab|3569abc|569b|67c|124789ab|346abc',Moon:'3678ab|1367ab|23569ab|134578ab|14 78abc|34579ab|356b|36ab',Mars:'356ab|36b|12478ab|356b|6abc|68bc|14789ab|136ab',Merc:'569bc|2468ab|124789ab|13569abc|68bc|1234589b|124789ab|12468ab',Jupt:'12347 89ab|2579b|12478ab|124569ab|123478ab|2569ab|356c|12456 79ab',Venu:'8bc|1234589bc|3569bc|3569b|589ab|1234589ab|34589ab|1234589b',Satn:'12478ab|36b|356abc|689abc|56bc|6bc|356b|1346ab'};
+function ashtak(p){
+ const from=[1,2,3,4,5,6,7,0].map(i=>D1(p[i].l)),tot=Array(12).fill(0);
+ let h='';
+ for(const k in AV){
+  const row=Array(12).fill(0);
+  AV[k].split('|').forEach((s,i)=>{for(const c of s.replace(/ /g,''))row[(from[i]+parseInt(c,13)-1)%12]++});
+  row.forEach((v,i)=>tot[i]+=v);
+  h+=`<tr><td>${k}</td>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`;
+ }
+ return `<table><tr><th>Sign No</th>${tot.map((v,i)=>`<th>${i+1}</th>`).join('')}</tr>${h}<tr><th>Total</th>${tot.map(v=>`<th>${v}</th>`).join('')}</tr></table>`;
+}
+function chalit(asc,mc){
+ const m=[],a=norm(mc+180-asc),b=180-a;
+ for(let i=0;i<3;i++){m[i]=norm(asc+a*i/3);m[i+3]=norm(mc+180+b*i/3)}
+ for(let i=0;i<6;i++)m[i+6]=norm(m[i]+180);
+ return `<table><tr><th>Bhav</th><th>Sign</th><th>Begin</th><th>Sign</th><th>Mid</th></tr>${m.map((x,i)=>{const prev=m[(i+11)%12],s=norm(prev+norm(x-prev)/2);return `<tr><td>${i+1}</td><td>${signs[D1(s)]}</td><td>${dms(s%30)}</td><td>${signs[D1(x)]}</td><td>${dms(x%30)}</td></tr>`}).join('')}</table>`;
+}
+const AREAS={Marriage:[[2,7,11],'Venus Jupiter'],Business:[[2,7,10,11],'Mercury'],'Foreign settlement':[[4,7,9,12],'Rahu Saturn'],'Foreign travel':[[3,9,12],'Rahu Moon'],'Property purchase':[[2,4,11],'Mars'],'Vehicle purchase':[[4,11,2],'Venus'],'Government job':[[6,10,11,1],'Sun Saturn'],'Government authority':[[1,5,9,10],'Sun'],'Litigation / Legal matters':[[6,7,8,12],'Mars Saturn',1],Siblings:[[3,11],'Mars'],Mother:[[4],'Moon'],Father:[[9],'Sun'],Spirituality:[[5,9,12],'Jupiter Ketu'],'Fame and popularity':[[1,5,10,11],'Sun Moon'],Longevity:[[1,8,3],'Saturn',1],Accidents:[[1,6,8,12],'Mars',1],Debt:[[6,8,12],'Saturn',1],Retirement:[[4,9,12],'Saturn'],'Social network':[[3,11],'Mercury'],Enemies:[[6,7,12],'Mars Saturn',1],'Litigation victory':[[6,11],'Mars']};
+for(const k in AREAS){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=k;l.append(c,k);$('rql').append(l)}
+const picked=()=>[...document.querySelectorAll('#rql input:checked')].map(c=>c.value);
+$('rql').onchange=()=>{$('rqs').textContent=picked().join(', ')||'Select one or more'};
+const HM=['self, body and personality','money, family and speech','courage, effort, siblings and short journeys','home, mother, property and vehicles','intelligence, children and past merit','debts, disease, disputes, service and competition','marriage, partnerships and dealings with others','longevity, sudden events and obstacles','fortune, father, dharma and long journeys','career, status and authority','gains, income and social circle','expenses, foreign lands, seclusion and liberation'];
+const SL='Mars Venus Mercury Moon Sun Mercury Venus Mars Jupiter Saturn Saturn Jupiter'.split(' ');
+const EX={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
+const PL={Sun:'authority, confidence and government',Moon:'mind, emotions and change',Mars:'energy, courage and property',Mercury:'communication, trade and learning',Jupiter:'wisdom, growth and good fortune',Venus:'relationships, comfort and vehicles',Saturn:'discipline, hard work and delay',Rahu:'ambition, foreign things and sudden turns',Ketu:'detachment and spirituality'};
+const TR=`Sun,SUN,Su=సూర్యుడు,సూర్య,సూ=सूर्य,सूर्य,सू
+Moon,MOO,Mo=చంద్రుడు,చంద్ర,చం=चंद्र,चंद्र,चं
+Mars,MAR,Ma=కుజుడు,కుజ,కు=मंगल,मंगल,मं
+Mercury,MER,Me,Merc=బుధుడు,బుధ,బు,బుధ=बुध,बुध,बु,बुध
+Jupiter,JUP,Ju,Jupt=గురుడు,గురు,గు,గురు=गुरु,गुरु,गु,गुरु
+Venus,VEN,Ve,Venu=శుక్రుడు,శుక్ర,శు,శుక్ర=शुक्र,शुक्र,शु,शुक्र
+Saturn,SAT,Sa,Satn=శని,శని,శ,శని=शनि,शनि,श,शनि
+Rahu,RAH,Ra=రాహువు,రాహు,రా=राहु,राहु,रा
+Ketu,KET,Ke=కేతువు,కేతు,కే=केतु,केतु,के
+Ascendant,Asc,As=లగ్నం,లగ్నం,ల=लग्न,लग्न,ल
+Uranus,Ur=యురేనస్,యు=यूरेनस,यू
+Neptune,Ne=నెప్ట్యూన్,నె=नेपच्यून,ने
+Pluto,Pl=ప్లూటో,ప్లూ=प्लूटो,प्लू
+Aries,Taurus,Gemini,Cancer,Leo,Virgo=మేషం,వృషభం,మిథునం,కర్కాటకం,సింహం,కన్య=मेष,वृषभ,मिथुन,कर्क,सिंह,कन्या
+Libra,Scorpio,Sagittarius,Capricorn,Aquarius,Pisces=తుల,వృశ్చికం,ధనుస్సు,మకరం,కుంభం,మీనం=तुला,वृश्चिक,धनु,मकर,कुंभ,मीन
+Traditional,Name,Date,Day,Longitude,Latitude=సాంప్రదాయ జాతకం,పేరు,తేదీ,వారం,రేఖాంశం,అక్షాంశం=पारंपरिक कुंडली,नाम,तारीख,वार,देशांतर,अक्षांश
+Lagna Chart,Navamsa Chart,Saptamsa Chart,Vimshottari Dasha,Years=లగ్న చక్రం,నవాంశ చక్రం,సప్తాంశ చక్రం,వింశోత్తరి దశ,సంవత్సరాలు=लग्न कुंडली,नवांश कुंडली,सप्तांश कुंडली,विंशोत्तरी दशा,वर्ष
+Planetary Positions,Planets,Sign No,Sign,Degree,Nakshatra,Pada=గ్రహ స్థానాలు,గ్రహాలు,రాశి సంఖ్య,రాశి,డిగ్రీ,నక్షత్రం,పాదం=ग्रह स्थिति,ग्रह,राशि संख्या,राशि,अंश,नक्षत्र,पद
+Ashtakvarga Table,Chalit Table,Total,Bhav,Begin,Mid=అష్టకవర్గ పట్టిక,చలిత పట్టిక,మొత్తం,భావం,ఆరంభం,మధ్యం=अष्टकवर्ग तालिका,चलित तालिका,कुल,भाव,आरंभ,मध्य`,ARN={te:'వివాహం,వ్యాపారం,విదేశీ స్థిరనివాసం,విదేశీ ప్రయాణం,ఆస్తి కొనుగోలు,వాహనం కొనుగోలు,ప్రభుత్వ ఉద్యోగం,ప్రభుత్వ అధికారం,కోర్టు / చట్ట విషయాలు,తోబుట్టువులు,తల్లి,తండ్రి,ఆధ్యాత్మికత,కీర్తి ప్రతిష్ఠలు,ఆయుష్షు,ప్రమాదాలు,అప్పులు,పదవీ విరమణ,సామాజిక పరిచయాలు,శత్రువులు,కోర్టు విజయం'.split(','),hi:'विवाह,व्यापार,विदेश में बसना,विदेश यात्रा,संपत्ति खरीद,वाहन खरीद,सरकारी नौकरी,सरकारी अधिकार,मुकदमा / कानूनी मामले,भाई-बहन,माता,पिता,अध्यात्म,यश और लोकप्रियता,आयु,दुर्घटना,कर्ज़,सेवानिवृत्ति,सामाजिक संपर्क,शत्रु,मुकदमे में जीत'.split(',')},AEN='Marriage,Business,Foreign settlement,Foreign travel,Property purchase,Vehicle purchase,Government job,Government authority,Litigation / Legal matters,Siblings,Mother,Father,Spirituality,Fame and popularity,Longevity,Accidents,Debt,Retirement,Social network,Enemies,Litigation victory'.split(',');
+const L={te:{h:'భావం',s:'సారాంశం',good:'మొత్తంగా ఈ విషయానికి మీ జాతకంలో మంచి మద్దతు ఉంది.',mid:'ఫలితాలు మిశ్రమంగా ఉన్నాయి. స్థిరమైన ప్రయత్నం, సరైన సమయం ముఖ్యం.',low:'ఈ విషయానికి ఓర్పు, జాగ్రత్త, ఎక్కువ శ్రమ అవసరం.',lord:(n,h)=>`ఈ భావాధిపతి ${n}, ${h}వ భావంలో ఉన్నాడు.`,here:'ఈ భావంలో ఉన్న గ్రహాలు',none:'లేవు',pts:'అష్టకవర్గ బలం (సగటు 28)',time:'రాబోయే 5 సంవత్సరాలలో గమనించవలసిన కాలాలు (దశ / అంతర్దశ)',note:'ఇది సాంప్రదాయ జ్యోతిష్య సూచన మాత్రమే, హామీ కాదు. ఆరోగ్యం, చట్టం, డబ్బు విషయాలలో నిపుణులను సంప్రదించండి.',hard:'ఇది కష్టాలకు సంబంధించిన విషయం. భావం బలంగా ఉంటే ఫలితం మంచిదని అర్థం కాదు.',m:['ఆరోగ్యం, వ్యక్తిత్వం','ధనం, కుటుంబం','ధైర్యం, తోబుట్టువులు','తల్లి, ఇల్లు, వాహనం','సంతానం, బుద్ధి','అప్పు, రోగం, శత్రువులు','వివాహం, భాగస్వామ్యం','ఆయుష్షు, అడ్డంకులు','భాగ్యం, తండ్రి, దూర ప్రయాణం','ఉద్యోగం, హోదా','లాభం, స్నేహితులు','ఖర్చు, విదేశాలు, మోక్షం']},
+hi:{h:'भाव',s:'सारांश',good:'कुल मिलाकर आपकी कुंडली में इस विषय को अच्छा सहयोग है।',mid:'परिणाम मिले-जुले हैं। लगातार प्रयास और सही समय महत्वपूर्ण हैं।',low:'इस विषय में धैर्य, सावधानी और अधिक मेहनत की ज़रूरत है।',lord:(n,h)=>`इस भाव का स्वामी ${n} है, जो भाव ${h} में स्थित है।`,here:'इस भाव में स्थित ग्रह',none:'कोई नहीं',pts:'अष्टकवर्ग बल (औसत 28)',time:'अगले 5 वर्षों में ध्यान देने योग्य समय (दशा / अंतर्दशा)',note:'यह पारंपरिक ज्योतिषीय संकेत है, गारंटी नहीं। स्वास्थ्य, कानून और धन के मामलों में विशेषज्ञ से सलाह लें।',hard:'यह कठिनाइयों से जुड़ा विषय है। भाव मज़बूत होने का अर्थ अच्छा परिणाम होना ज़रूरी नहीं है।',m:['स्वास्थ्य, व्यक्तित्व','धन, परिवार','साहस, भाई-बहन','माता, घर, वाहन','संतान, बुद्धि','कर्ज़, रोग, शत्रु','विवाह, साझेदारी','आयु, बाधाएँ','भाग्य, पिता, लंबी यात्रा','नौकरी, पद','लाभ, मित्र','खर्च, विदेश, मोक्ष']}};
+function words(root){
+ const i={te:1,hi:2}[$('lg').value];if(!i)return;
+ const D={};TR.split('\n').forEach(r=>{const c=r.split('='),t=c[i].split(',');c[0].split(',').forEach((k,j)=>D[k]=t[j])});
+ naks.forEach((x,j)=>D[x]=loc(NH[j]));
+ const re=new RegExp('\\b('+Object.keys(D).sort((a,b)=>b.length-a.length).join('|')+')\\b','g');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),skip=$('out').querySelector('.box span');let n;
+ while(n=w.nextNode())if(!skip.contains(n))n.textContent=n.textContent.replace(re,k=>D[k]);
+}
+function analyse(p,birth){
+ const asc=D1(p[0].l),g=p.slice(1,10),house=q=>(D1(q.l)-asc+12)%12+1,by=n=>g.find(q=>q.n==n),list=a=>a.join(', ')||'none';
+ const sav=Array(12).fill(0),from=[1,2,3,4,5,6,7,0].map(i=>D1(p[i].l));
+ for(const k in AV)AV[k].split('|').forEach((s,i)=>{for(const c of s.replace(/ /g,''))sav[(from[i]+parseInt(c,13)-1)%12]++});
+ const dig=q=>{const s=D1(q.l);return EX[q.n]===s?'exalted':EX[q.n]!=null&&(EX[q.n]+6)%12===s?'debilitated':SL[s]===q.n?'in own sign':''};
+ const now=ser(new Date().toLocaleDateString('en-CA')),x=p[2].l/(360/27),n=x|0,per=[];
+ let s=birth+Math.round((1-(x-n))*yrs[n%9]*360)-yrs[n%9]*360;
+ for(let i=0;i<9;i++){const m=(n+i)%9;for(let j=0;j<9;j++){const k=(m+j)%9,e=s+yrs[m]*yrs[k]*3;per.push({m:lords[m],a:lords[k],s,e});s=e}}
+ return picked().map(name=>{
+  const [hs,kar,hard]=AREAS[name],key=new Set(kar.split(' ')),marks=[];
+  const body=hs.map(h=>{
+   const sg=(asc+h-1)%12,lord=by(SL[sg]),lh=house(lord),occ=g.filter(q=>house(q)==h);
+   const asp=g.filter(q=>{const d=(h-house(q)+12)%12+1;return !/Rahu|Ketu/.test(q.n)&&(d==7||q.n=='Mars'&&(d==4||d==8)||q.n=='Jupiter'&&(d==5||d==9)||q.n=='Saturn'&&(d==3||d==10))});
+   key.add(lord.n);occ.forEach(q=>key.add(q.n));
+   let sc=(sav[sg]>=30?1:sav[sg]<25?-1:0)+([1,4,5,7,9,10,11].includes(lh)?1:[6,8,12].includes(lh)?-1:0);
+   sc+=dig(lord)=='debilitated'?-1:dig(lord)?1:0;
+   if(asp.some(q=>q.n=='Jupiter'))sc++;
+   const lv=sc>=2?0:sc>=0?1:2;marks.push(lv);
+   const good=[1,4,5,7,9,10,11].includes(lh),bad=[6,8,12].includes(lh),d=dig(lord);
+   const helpful=q=>/Jupiter|Venus|Mercury|Moon/.test(q.n);
+   return `<h3>House ${h}: ${HM[h-1]}</h3><p><b>What this covers:</b> in your chart, matters of ${HM[h-1]} are read from house ${h}, which falls in ${signs[sg]}.</p><p><b>Planet in charge:</b> ${lord.n}, which stands for ${PL[lord.n]}. It sits in house ${lh}, so this area of life is linked with ${HM[lh-1]}. ${good?'This is a supportive position: efforts here tend to get backing.':bad?'This is a demanding position: expect delays or extra effort, and plan patiently.':'This is a position where results usually grow with steady effort.'}${d=='exalted'?' The planet is exalted (at its strongest), which adds confidence.':d=='debilitated'?' The planet is debilitated (at its weakest), so it may need more care.':d?' The planet is in its own sign, which gives stability.':''} In the Navamsa (D9) chart, used to check inner strength, it is in ${signs[D9(lord.l)]}.</p><p><b>Planets sitting here:</b> ${occ.length?occ.map(q=>`${q.n} brings themes of ${PL[q.n]} (${helpful(q)?'generally gentle and helpful':'intense, so it asks for discipline'})`).join('; ')+'.':'none. This is normal and not a bad sign; the planet in charge matters most.'}</p><p><b>Planets looking at this house:</b> ${asp.length?asp.map(q=>`${q.n} adds ${helpful(q)?'support':'pressure and seriousness'}`).join('; ')+'.':'none, so there is little outside influence.'}</p><p><b>Strength score (Ashtakvarga):</b> ${sav[sg]} points against an average of 28, which is ${sav[sg]>=30?'above average':sav[sg]<25?'below average':'about average'}.</p><p><b>In short:</b> ${['This part of your chart is well supported.','This part of your chart is mixed: there are openings, and steady effort matters.','This part of your chart needs patience, planning and care.'][lv]}</p>`}).join('');
+  const kt=kar.split(' ').map(k=>{const q=by(k);return `${k} in house ${house(q)}, ${signs[D1(q.l)]}${dig(q)?', '+dig(q):''}`}).join('; ');
+  const cur=per.find(r=>now>=r.s&&now<r.e);
+  const soon=per.filter(r=>r.e>now&&r.s<now+1800&&key.has(r.a)).map(r=>`<li>${r.m} / ${r.a}: ${fmt(Math.max(r.s,birth))} to ${fmt(r.e)}${key.has(r.m)?' (both lords connected)':''}</li>`).join('');
+  const cnt=v=>marks.filter(m=>m==v).length,lg=$('lg').value;
+  if(lg!='en'){
+   const t=L[lg],v=cnt(0)>cnt(2)?t.good:cnt(2)>cnt(0)?t.low:t.mid;
+   const hh=hs.map((h,i)=>{const sg=(asc+h-1)%12,lord=by(SL[sg]),occ=g.filter(q=>house(q)==h);return `<h3>${t.h} ${h}: ${t.m[h-1]}</h3><p>${signs[sg]}. ${t.lord(lord.n,house(lord))}<br>${t.here}: ${occ.map(q=>q.n).join(', ')||t.none}.<br>${t.pts}: ${sav[sg]}.<br><b>${[t.good,t.mid,t.low][marks[i]]}</b></p>`}).join('');
+   const times=per.filter(r=>r.e>now&&r.s<now+1800&&key.has(r.a)).map(r=>`<li>${r.m} / ${r.a}: ${[Math.max(r.s,birth),r.e].map(d=>`${d%30+1}/${(d/30|0)%12+1}/${d/360|0}`).join(' – ')}</li>`).join('');
+   return `<section><h2>${ARN[lg][AEN.indexOf(name)]}</h2><p><b>${t.s}:</b> ${hard?t.hard:v}</p>${hh}<h3>${t.time}</h3><ul>${times||'<li>'+t.none+'</li>'}</ul><p><i>${t.note}</i></p></section>`;
+  }
+  const sum=hard?'This topic is about handling difficulties, so read each house below carefully. A well supported house can mean the matter is more active, not necessarily better.':cnt(0)>cnt(2)?'Overall, your chart gives good support for this goal. Use the connected periods below to take important steps.':cnt(2)>cnt(0)?'Overall, this goal may take more time and effort. It is not ruled out: prepare well and avoid rushing.':'Overall, the picture is balanced. Progress is likely to depend on steady effort and good timing.';
+  return `<section><h2>${name}</h2><p><b>Summary:</b> ${sum}</p><p>Of ${hs.length} houses checked: ${cnt(0)} well supported, ${cnt(1)} mixed, ${cnt(2)} needing care.</p><p><b>Planets that matter most for this topic:</b> ${kt}.</p>${body}<h3>When things may move</h3><p>Vedic astrology divides life into planetary periods (dasha) and smaller sub-periods (antardasha). You are now in ${cur?cur.m+' / '+cur.a:'-'}. The periods below, within the next 5 years, are led by planets connected to this topic, so they are the times to watch:</p><ul>${soon||'<li>None in the next 5 years. Keep preparing.</li>'}</ul>${hard?'<p><i>This topic is sensitive. These are traditional indications, not a prediction of any event or lifespan. Please consult a qualified professional for health, legal or money decisions.</i></p>':'<p><i>This is traditional astrological guidance, not a guarantee.</i></p>'}</section>`;
+ }).join('');
+}
+let pdfFile;
+$('pdf').onclick=async()=>{
+ const b=$('pdf'),out=$('out');
+ if(pdfFile){
+  try{if(navigator.canShare&&navigator.canShare({files:[pdfFile]})){await navigator.share({files:[pdfFile]});return}}catch(e){if(e.name=='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(pdfFile);a.download=pdfFile.name;document.body.append(a);a.click();a.remove();return;
+ }
+ b.disabled=true;b.textContent='Preparing PDF, please wait\u2026';
+ try{
+  const doc=new jspdf.jsPDF();let y=14;
+  for(const el of document.querySelectorAll($('lg').value=='en'?'#an h2,#an h3,#an p,#an li':'#no')){
+   const t=el.tagName;doc.setFont('helvetica',t[0]=='H'?'bold':'normal');doc.setFontSize(t=='H2'?16:t=='H3'?13:11);
+   for(const line of doc.splitTextToSize((t=='LI'?'- ':'')+el.textContent,180)){if(y>283){doc.addPage();y=14}doc.text(line,15,y);y+=t=='H2'?8:5.5}
+   y+=2;
+  }
+  if($('lg').value=='en'&&y>14)doc.addPage();y=10;
+  out.style.zoom=1;
+  for(const el of [...($('lg').value=='en'?[]:document.querySelectorAll('#an h2,#an h3,#an p,#an li')),...out.querySelectorAll(':scope>h2,:scope>.box,:scope>.two,:scope>.one>div')]){
+   const c=await html2canvas(el,{scale:1.5,backgroundColor:'#fff',windowWidth:900,onclone:d=>{const st=d.createElement('style');st.textContent='#out,#out *,#an,#an *{color:#000!important;background:#fff!important;border-color:#000!important}svg path{fill:none!important;stroke:#000!important}svg text{fill:#000!important}';d.head.append(st)}});
+   const k=Math.min(190/Math.max(780*1.5,c.width),277/c.height),w=c.width*k,h=c.height*k;
+   if(y+h>287){doc.addPage();y=10}
+   doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',10,y,w,h);y+=h+3;
+  }
+  pdfFile=new File([doc.output('blob')],($('nm').value.trim()||'kundli')+'-kundli.pdf',{type:'application/pdf'});
+  b.textContent='Save or share PDF';
+ }catch(e){b.textContent='PDF failed, tap to retry'}
+ fit();b.disabled=false;
+};
+function fit(){$('out').style.zoom=Math.min(1,(document.querySelector('main').clientWidth-32)/780)}
+onresize=fit;
+$('f').onsubmit=ev=>{
+ ev.preventDefault();
+ if(!window.Astronomy){$('out').textContent='The astronomy library did not load. Check your connection and reload.';return}
+ const date=new Date(Date.parse($('d').value+'T'+$('t').value+'Z')-$('tz').value*36e5);
+ const lat=+$('la').value,lon=+$('lo').value,tz=+$('tz').value,d=$('d').value;
+ const {p,ay,mc,lst}=calc(date,lat,lon);
+ const NK=l=>naks[l/(360/27)|0],pada=l=>((l/(360/27)%1)*4|0)+1;
+ const rows=p.map(q=>`<tr><td>${q.n}${q.r?' [R]':''}</td><td>${signs[D1(q.l)]}</td><td>${dms(q.l%30)}</td><td>${NK(q.l)}</td><td>${pada(q.l)}</td></tr>`).join('');
+ const su=p[1].l,mo=p[2].l,diff=norm(mo-su),t=diff/12|0,k=diff/6|0;
+ const tn='Pratipada Dvitiya Tritiya Chaturthi Panchami Shashthi Saptami Ashtami Navami Dashami Ekadashi Dvadashi Trayodashi Chaturdashi'.split(' ');
+ const yg='Vishkambha Priti Ayushman Saubhagya Shobhana Atiganda Sukarma Dhriti Shula Ganda Vriddhi Dhruva Vyaghata Harshana Vajra Siddhi Vyatipata Variyana Parigha Shiva Siddha Sadhya Shubha Shukla Brahma Indra Vaidhriti'.split(' ');
+ const kr=k==0?'Kimstughna':k>56?['Shakuni','Chatushpada','Naga'][k-57]:'Bava Balava Kaulava Taitila Gara Vanija Vishti'.split(' ')[(k-1)%7];
+ const hms=h=>{const s=Math.round(h*3600)%86400;return [s/3600|0,s/60%60|0,s%60].map(v=>String(v).padStart(2,'0')).join('.')};
+ const rise=dir=>{const r=Astronomy.SearchRiseSet('Sun',new Astronomy.Observer(lat,lon,0),dir,new Date(Date.parse(d+'T00:00Z')-tz*36e5),1);return r?hms(((+r.date+tz*36e5)/36e5)%24):'-'};
+ const sl=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+ const x=mo/(360/27),li=(x|0)%9,bal=Math.round((1-x%1)*yrs[li]*360);
+ const info=[['Name',''],['Julian Day',Math.floor(date/864e5+2440587.5)],['Asc',signs[D1(p[0].l)]],['Date',d.split('-').reverse().join('.')],['Ayan (Lahiri)',dms(ay)],['Asc Lord',sl[D1(p[0].l)]],['Day',new Date(d+'T00:00Z').toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})],['Longitude',lon],['Rasi',signs[D1(mo)]],['Time of Birth',$('t').value],['Latitude',lat],['Rasi Lord',sl[D1(mo)]],['SID',hms(lst)],['Sunrise',rise(1)],['Star - Pada',NK(mo)+'-'+pada(mo)],['Tithi',t==14?'Purnima':t==29?'Amavasya':tn[t%15]],['Sunset',rise(-1)],['Star Lord',lords[li]],['Yoga',yg[norm(su+mo)/(360/27)|0]],['Karan',kr],['Bal. Dasa',`${lords[li]} ${bal/360|0}Y ${bal%360/30|0}M ${bal%30}D`]];
+ $('out').innerHTML=`<h2>Traditional</h2><div class="box">${info.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="two">${chart('Lagna Chart',p,D1)}${chart('Navamsa Chart',p,D9)}</div><div class="one"><div><h2>Vimshottari Dasha</h2>${dasha(mo,ser(d))}</div><div><h2>Planetary Positions</h2><table><tr><th>Planets</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>Pada</th></tr>${rows}</table><h2>Ashtakvarga Table</h2>${ashtak(p)}<h2>Chalit Table</h2>${chalit(p[0].l,mc)}</div></div><div class="two">${chart('Saptamsa Chart (D7)',p,D7)}</div>`;
+ $('out').querySelector('.box span').textContent=$('nm').value;
+ $('an').innerHTML=analyse(p,ser(d));
+ $('rq').open=false;
+ pdfFile=null;$('pdf').textContent='Download PDF';$('pdf').hidden=/claude/.test(location.hostname);
+ words($('out'));words($('an'));
+ fit();
+};
+
+const loc=t=>$('lg').value=='te'?t.replace(/[\u0900-\u097f]/g,c=>String.fromCharCode(c.charCodeAt(0)+768)):t;
+const W=t=>t.split(',');
+const NH=W('अश्विनी,भरणी,कृत्तिका,रोहिणी,मृगशिरा,आर्द्रा,पुनर्वसु,पुष्य,आश्लेषा,मघा,पूर्व फाल्गुनी,उत्तर फाल्गुनी,हस्त,चित्रा,स्वाती,विशाखा,अनुराधा,ज्येष्ठा,मूल,पूर्वाषाढ़ा,उत्तराषाढ़ा,श्रवण,धनिष्ठा,शतभिषा,पूर्व भाद्रपद,उत्तर भाद्रपद,रेवती');
+const RH=W('मेष,वृषभ,मिथुन,कर्क,सिंह,कन्या,तुला,वृश्चिक,धनु,मकर,कुंभ,मीन');
+const TH=W('प्रतिपदा,द्वितीया,तृतीया,चतुर्थी,पंचमी,षष्ठी,सप्तमी,अष्टमी,नवमी,दशमी,एकादशी,द्वादशी,त्रयोदशी,चतुर्दशी,पूर्णिमा,अमावस्या');
+const TE_=W('Pratipada,Dvitiya,Tritiya,Chaturthi,Panchami,Shashthi,Saptami,Ashtami,Navami,Dashami,Ekadashi,Dvadashi,Trayodashi,Chaturdashi,Purnima,Amavasya');
+const YE=W('Vishkambha,Priti,Ayushman,Saubhagya,Shobhana,Atiganda,Sukarma,Dhriti,Shula,Ganda,Vriddhi,Dhruva,Vyaghata,Harshana,Vajra,Siddhi,Vyatipata,Variyana,Parigha,Shiva,Siddha,Sadhya,Shubha,Shukla,Brahma,Indra,Vaidhriti');
+const YH=W('विष्कंभ,प्रीति,आयुष्मान,सौभाग्य,शोभन,अतिगंड,सुकर्मा,धृति,शूल,गंड,वृद्धि,ध्रुव,व्याघात,हर्षण,वज्र,सिद्धि,व्यतीपात,वरीयान,परिघ,शिव,सिद्ध,साध्य,शुभ,शुक्ल,ब्रह्म,इंद्र,वैधृति');
+const KE=W('Bava,Balava,Kaulava,Taitila,Gara,Vanija,Vishti,Kimstughna,Shakuni,Chatushpada,Naga'),KH=W('बव,बालव,कौलव,तैतिल,गर,वणिज,विष्टि,किंस्तुघ्न,शकुनि,चतुष्पद,नाग');
+const SY=['Chu Che Cho La|Li Lu Le Lo|A Ee U E|O Va Vi Vu|Ve Vo Ka Ki|Ku Gha Nga Chha|Ke Ko Ha Hi|Hu He Ho Da|Di Du De Do|Ma Mi Mu Me|Mo Ta Ti Tu|Te To Pa Pi|Pu Sha Na Tha|Pe Po Ra Ri|Ru Re Ro Ta|Ti Tu Te To|Na Ni Nu Ne|No Ya Yi Yu|Ye Yo Bha Bhi|Bhu Dha Pha Dha|Bhe Bho Ja Ji|Khi Khu Khe Kho|Ga Gi Gu Ge|Go Sa Si Su|Se So Da Di|Du Tha Jha Nya|De Do Cha Chi','चू चे चो ला|ली लू ले लो|अ ई उ ए|ओ वा वी वू|वे वो का की|कू घ ङ छ|के को हा ही|हू हे हो डा|डी डू डे डो|मा मी मू मे|मो टा टी टू|टे टो पा पी|पू ष ण ठ|पे पो रा री|रू रे रो ता|ती तू ते तो|ना नी नू ने|नो या यी यू|ये यो भा भी|भू धा फा ढा|भे भो जा जी|खी खू खे खो|गा गी गू गे|गो सा सी सू|से सो दा दी|दू थ झ ञ|दे दो चा ची'].map(x=>x.split('|'));
+const UI={en:'Horoscope,Child Naming,Daily Panchangam,Name,Date of birth,Time of birth,City,Latitude,Longitude,Hours ahead of UTC,Requirement (optional),Execute,Nakshatra,Pada,Name starts with,Tithi,Yoga,Karana,Moon sign,Sunrise,Sunset,Rahu Kalam,Yamagandam,Gulika Kalam,until,Shukla,Krishna',
+hi:'राशिफल,बच्चे का नामकरण,दैनिक पंचांग,नाम,जन्म तारीख,जन्म समय,शहर,अक्षांश,देशांतर,UTC से घंटे,आवश्यकता (वैकल्पिक),देखें,नक्षत्र,पद,नाम का पहला अक्षर,तिथि,योग,करण,चंद्र राशि,सूर्योदय,सूर्यास्त,राहु काल,यमगंड,गुलिक काल,तक,शुक्ल,कृष्ण',
+te:'జాతకం,శిశు నామకరణం,దిన పంచాంగం,పేరు,పుట్టిన తేదీ,పుట్టిన సమయం,నగరం,అక్షాంశం,రేఖాంశం,UTC నుండి గంటలు,అవసరం (ఐచ్ఛికం),చూడండి,నక్షత్రం,పాదం,పేరు మొదటి అక్షరం,తిథి,యోగం,కరణం,చంద్ర రాశి,సూర్యోదయం,సూర్యాస్తమయం,రాహు కాలం,యమగండం,గుళిక కాలం,వరకు,శుక్ల,కృష్ణ'};
+const u=i=>W(UI[$('lg').value])[i];
+const main=document.querySelector('main'),V=[0,1,2].map(()=>main.appendChild(document.createElement('div')));
+V[0].append($('f'),$('pdf'),$('an'),$('out'));V.forEach(v=>v.hidden=true);
+V[1].innerHTML='<form id="nf" class="grid"><label><i></i><input type="date" id="nd" required></label><label><i></i><input type="time" id="nt" required></label><label><i></i><select id="nc"></select></label><button></button></form><div id="nr"></div>';
+const places=Object.keys(cities).slice(1);
+V[2].innerHTML='<label><i></i><select id="pc"></select></label><div id="cal"></div><div id="pr"></div>';
+for(const k of places){$('nc').add(new Option(k));$('pc').add(new Option(k))}
+$('nc').value=$('pc').value='Hyderabad';
+const today=new Date();let month=new Date(today.getFullYear(),today.getMonth(),1),sel='',child=false;
+const iso=d=>d.toLocaleDateString('en-CA');
+function show(i){V.forEach((v,j)=>v.hidden=j!=i);[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',j==i));if(i==0)fit();if(i==2)cal()}
+['🔯','👶','📅'].forEach((icon,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${icon}</span><i></i>`;b.onclick=()=>show(i);$('nav').append(b)});
+function cal(){
+ const y=month.getFullYear(),m=month.getMonth(),lg=$('lg').value+'-IN';
+ let h=`<div class="cal"><button data-m="-1">‹</button><b style="grid-column:span 5;align-self:center">${month.toLocaleDateString(lg,{month:'long',year:'numeric'})}</b><button data-m="1">›</button>`;
+ for(let i=0;i<7;i++)h+=`<small>${new Date(2023,0,1+i).toLocaleDateString(lg,{weekday:'short'})}</small>`;
+ h+='<i></i>'.repeat(month.getDay());
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=iso(new Date(y,m,d));h+=`<button data-d="${k}" class="${k==sel?'on':''}">${d}</button>`}
+ $('cal').innerHTML=h+'</div>';
+}
+$('cal').onclick=e=>{const d=e.target.dataset;if(d.m){month.setMonth(month.getMonth()+ +d.m);cal()}if(d.d){sel=d.d;cal();panchang()}};
+function panchang(){
+ if(!sel)return;
+ const [la,lo]=cities[$('pc').value],en=$('lg').value=='en',off=5.5*36e5,obs=new Astronomy.Observer(la,lo,0),mid=new Date(Date.parse(sel+'T00:00Z')-off);
+ const rise=Astronomy.SearchRiseSet('Sun',obs,1,mid,1).date,set=Astronomy.SearchRiseSet('Sun',obs,-1,rise,1).date;
+ const at=t=>{const p=calc(t,la,lo).p;return[p[1].l,p[2].l]};
+ const fns=[([a,b])=>norm(b-a)/12|0,([a,b])=>b/(360/27)|0,([a,b])=>norm(a+b)/(360/27)|0];
+ const time=d=>new Date(+d+off).toISOString().slice(11,16);
+ const ends=f=>{const v=f(at(rise));let a=+rise,b=a;do{a=b;b+=36e5}while(f(at(new Date(b)))==v);while(b-a>6e4){const c=(a+b)/2;f(at(new Date(c)))==v?a=c:b=c}const nextDay=iso(new Date(sel+'T12:00'))!=new Date(b+off).toISOString().slice(0,10);return `${u(24)}: ${time(b)}${nextDay?' (+1)':''}`};
+ const [su,mo]=at(rise),t=fns[0]([su,mo]),ti=t==29?15:t==14?14:t%15,n=fns[1]([su,mo]),yo=fns[2]([su,mo]),k=norm(mo-su)/6|0,ki=k==0?7:k>56?k-49:(k-1)%7;
+ const wd=new Date(sel+'T12:00Z').getUTCDay(),part=(set-rise)/8,span=x=>`${time(+rise+(x-1)*part)} – ${time(+rise+x*part)}`;
+ const rows=[[u(15),`${u(t<15?25:26)} ${en?TE_[ti]:loc(TH[ti])}<br>${ends(fns[0])}`],[u(12),`${en?naks[n]:loc(NH[n])}<br>${ends(fns[1])}`],[u(16),`${en?YE[yo]:loc(YH[yo])}<br>${ends(fns[2])}`],[u(17),en?KE[ki]:loc(KH[ki])],[u(18),en?signs[D1(mo)]:loc(RH[D1(mo)])],[u(19),time(rise)],[u(20),time(set)],[u(21),span([8,2,7,5,6,4,3][wd])],[u(22),span([5,4,3,2,1,7,6][wd])],[u(23),span([7,6,5,4,3,2,1][wd])]];
+ $('pr').innerHTML=`<h2>${new Date(sel+'T12:00').toLocaleDateString($('lg').value+'-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h2><table>${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
+}
+$('pc').onchange=panchang;
+function naming(){
+ const [la,lo]=cities[$('nc').value],mo=calc(new Date(Date.parse($('nd').value+'T'+$('nt').value+'Z')-198e5),la,lo).p[2].l,x=mo/(360/27),n=x|0,pd=(x%1)*4|0,lg=$('lg').value,sy=SY[lg=='en'?0:1][n].split(' ').map(loc);
+ $('nr').innerHTML=`<h2>${u(14)}: ${sy[pd]}</h2><p>${u(12)}: ${lg=='en'?naks[n]:loc(NH[n])}, ${u(13)} ${pd+1}<br>${u(18)}: ${lg=='en'?signs[D1(mo)]:loc(RH[D1(mo)])}<br>${sy.join(' · ')}</p>`;
+}
+$('nf').onsubmit=e=>{e.preventDefault();child=true;naming()};
+function language(){
+ [...$('nav').children].forEach((b,i)=>b.querySelector('i').textContent=u(i));
+ const set=(el,t)=>el.childNodes[0].textContent=t;
+ $('f').querySelectorAll(':scope>label').forEach((l,i)=>set(l,u(3+i)));
+ set($('rq').parentNode,u(10));$('f').querySelector('button').textContent=u(11);
+ [4,5,6].forEach((x,i)=>$('nf').querySelectorAll('i')[i].textContent=u(x));$('nf').querySelector('button').textContent=u(11);
+ V[2].querySelector('i').textContent=u(6);
+ const k=ARN[$('lg').value]||AEN;$('rql').querySelectorAll('label').forEach(l=>l.lastChild.textContent=k[AEN.indexOf(l.firstChild.value)]);
+ if($('out').innerHTML)$('f').requestSubmit();
+ if(child)naming();if(!V[2].hidden){cal();panchang()}
+}
+$('lg').onchange=()=>{try{localStorage.lang=$('lg').value}catch(e){}language()};
+try{$('lg').value=localStorage.lang||'en'}catch(e){}
+language();
+
+// Paste your Firebase settings between the braces below
+const FIREBASE_CONFIG={};
+main.append($('au'));
+(async()=>{
+ const say=t=>$('msg').textContent=t,all=['gg','si','su','fp'];
+ const off=t=>all.forEach(i=>$(i).onclick=()=>say(t));
+ if(!FIREBASE_CONFIG.apiKey)return off('Login is not set up yet.');
+ try{
+  for(const f of ['app','auth','firestore'])await new Promise((ok,no)=>{const e=document.createElement('script');e.src=`https://www.gstatic.com/firebasejs/10.12.2/firebase-${f}-compat.js`;e.onload=ok;e.onerror=no;document.head.append(e)});
+  firebase.initializeApp(FIREBASE_CONFIG);
+ }catch(e){return off('Login could not load. Check your connection and reload.')}
+ const db=firebase.firestore(),ids=['nm','d','t','la','lo','tz'];let uid=null,loaded=false;
+ const a=firebase.auth(),run=p=>p.catch(e=>say(e.message));
+ $('gg').onclick=()=>run(a.signInWithPopup(new firebase.auth.GoogleAuthProvider()));
+ $('si').onclick=()=>run(a.signInWithEmailAndPassword($('em').value,$('pw').value));
+ $('su').onclick=()=>run(a.createUserWithEmailAndPassword($('em').value,$('pw').value));
+ $('fp').onclick=()=>run(a.sendPasswordResetEmail($('em').value).then(()=>say('If this email has an account, a reset link has been sent.')));
+ $('so').onclick=()=>run(a.signOut());
+ a.onAuthStateChanged(user=>{
+  $('aout').hidden=!!user;$('so').hidden=!user;say('');$('pw').value='';
+  $('aus').textContent=user?(user.displayName||user.email):'Login';
+  uid=user&&user.uid;
+  if(!user){if(loaded){$('f').reset();$('an').innerHTML=$('out').innerHTML='';$('pdf').hidden=true;loaded=false}return}
+  run(db.collection('users').doc(uid).get().then(d=>{
+   loaded=true;
+   if(d.exists&&!$('nm').value){for(const [k,v] of Object.entries(d.data()))if(ids.includes(k))$(k).value=v;say('Your saved details are filled in.')}
+  }));
+ });
+ $('f').addEventListener('submit',()=>{if(uid)run(db.collection('users').doc(uid).set(Object.fromEntries(ids.map(k=>[k,$(k).value]))).then(()=>say('Your details are saved.')))});
+})();
+</script></body></html>
